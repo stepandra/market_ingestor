@@ -20,6 +20,6 @@
 
 ## Phase 3: Integration & Final Verification
 
-- [ ] Task: Write Integration Tests for end-to-end data flow (Application to QuestDB)
-- [ ] Task: Implement integration test suite and verify table creation in QuestDB
+- [x] Task: Write Integration Tests for end-to-end data flow (Application to QuestDB) [commit: 66e25db]
+- [x] Task: Implement integration test suite and verify table creation in QuestDB [commit: 66e25db]
 - [ ] Task: Conductor - User Manual Verification 'Integration & Final Verification' (Protocol in workflow.md)
