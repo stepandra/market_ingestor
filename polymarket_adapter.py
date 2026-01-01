@@ -14,5 +14,8 @@ class PolymarketClientAdapter:
     async def get_markets(self, **kwargs):
         return await self._run_in_executor(self.client.get_markets, **kwargs)
 
+    async def get_market(self, condition_id: str):
+        return await self._run_in_executor(self.client.get_market, condition_id=condition_id)
+
     async def get_order_book(self, token_id: str):
         return await self._run_in_executor(self.client.get_order_book, token_id=token_id)

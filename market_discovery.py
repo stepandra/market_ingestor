@@ -36,24 +36,27 @@ class MarketDiscovery:
         events = response.json()
         markets = []
         
-        # This logic is simplified. In a real app we'd parse the complex structure.
-        # Assuming events is a list of dicts with 'markets' or similar.
-        # But for the test, we mocked it as a list of markets/conditions directly.
-        
-        # Let's adjust to match the test expectation (list of items)
-        # In test: `gamma_response` was list of dicts.
-        
-        for item in events:
-            # We need to map Gamma item to CLOB token_id.
-            # Usually Gamma provides conditionId or token info.
-            # If we assume item has a slug or id we can resolve:
-            
-            # The test expects we call adapter.get_market or similar.
-            # Let's assume we use get_market(condition_id=...)
-            
-            # For the purpose of passing the test and minimal implementation:
-            market_data = await self.adapter.get_market(item.get("id"))
-            if market_data:
-                markets.append(market_data)
+        for event in events:
+            # Events contain markets
+            event_markets = event.get("markets", [])
+            for market in event_markets:
+                condition_id = market.get("conditionId")
+                if not condition_id:
+                    continue
+                    
+                # The test expects we call adapter.get_market or similar.
+                # Let's assume we use get_market(condition_id=...)
+                
+                try:
+                    # Fetch CLOB details
+                    # Note: Fetching every single market might be slow/rate-limited.
+                    # For discovery, we might just filter from Gamma and only fetch details for top ones.
+                    # But for now, we try to fetch details to confirm it exists in CLOB.
+                    market_data = await self.adapter.get_market(condition_id)
+                    if market_data:
+                        markets.append(market_data)
+                except Exception:
+                    # Ignore markets not found in CLOB or errors
+                    pass
                 
         return markets
