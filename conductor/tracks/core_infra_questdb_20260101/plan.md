@@ -1,12 +1,12 @@
 # Plan: core_infra_questdb_20260101
 
-## Phase 1: Infrastructure & Basic Skeleton
+## Phase 1: Infrastructure & Basic Skeleton [checkpoint: 07a4729]
 
 - [x] Task: Create `docker-compose.yml` for QuestDB 7.4+ [commit: 6781e91]
 - [x] Task: Initialize Python environment and `pyproject.toml` (or `requirements.txt`) [commit: 4e6b214]
 - [x] Task: Write Tests for configuration and logging initialization [commit: 0760166]
 - [x] Task: Implement configuration and logging modules with `uvloop` entry point [commit: 0760166]
-- [ ] Task: Conductor - User Manual Verification 'Infrastructure & Basic Skeleton' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Infrastructure & Basic Skeleton' (Protocol in workflow.md) [commit: 07a4729]
 
 ## Phase 2: QuestDB Writer Core
 
