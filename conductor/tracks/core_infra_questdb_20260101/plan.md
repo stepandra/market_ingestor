@@ -4,8 +4,8 @@
 
 - [x] Task: Create `docker-compose.yml` for QuestDB 7.4+ [commit: 6781e91]
 - [x] Task: Initialize Python environment and `pyproject.toml` (or `requirements.txt`) [commit: 4e6b214]
-- [ ] Task: Write Tests for configuration and logging initialization
-- [ ] Task: Implement configuration and logging modules with `uvloop` entry point
+- [x] Task: Write Tests for configuration and logging initialization [commit: 0760166]
+- [x] Task: Implement configuration and logging modules with `uvloop` entry point [commit: 0760166]
 - [ ] Task: Conductor - User Manual Verification 'Infrastructure & Basic Skeleton' (Protocol in workflow.md)
 
 ## Phase 2: QuestDB Writer Core
