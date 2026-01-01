@@ -9,8 +9,8 @@
 
 ## Phase 2: Market Discovery
 
-- [ ] Task: Write Tests for Dynamic Market Discovery logic
-- [ ] Task: Implement Market Discovery module (fetching active markets via Gamma/CLOB APIs)
+- [x] Task: Write Tests for Dynamic Market Discovery logic [commit: ae1c397]
+- [x] Task: Implement Market Discovery module (fetching active markets via Gamma/CLOB APIs) [commit: ae1c397]
 - [ ] Task: Conductor - User Manual Verification 'Market Discovery' (Protocol in workflow.md)
 
 ## Phase 3: Local Order Book State Management
