@@ -23,5 +23,5 @@
 
 - [x] Task: Write Tests for WebSocket subscription and message parsing [commit: 5e802db]
 - [x] Task: Implement `PolymarketConnector` (integrating Adapter, Discovery, and LocalBook) [commit: 5e802db]
-- [ ] Task: Create Integration Test for live Polymarket connection
+- [x] Task: Create Integration Test for live Polymarket connection [commit: 622e43a]
 - [ ] Task: Conductor - User Manual Verification 'WebSocket Connector & Integration' (Protocol in workflow.md)
