@@ -15,8 +15,8 @@
 
 ## Phase 3: Local Order Book State Management
 
-- [ ] Task: Write Tests for `LocalOrderBook` (Snapshot application and Delta updates)
-- [ ] Task: Implement `LocalOrderBook` class
+- [x] Task: Write Tests for `LocalOrderBook` (Snapshot application and Delta updates) [commit: 9ed2456]
+- [x] Task: Implement `LocalOrderBook` class [commit: 9ed2456]
 - [ ] Task: Conductor - User Manual Verification 'Local Order Book State Management' (Protocol in workflow.md)
 
 ## Phase 4: WebSocket Connector & Integration
