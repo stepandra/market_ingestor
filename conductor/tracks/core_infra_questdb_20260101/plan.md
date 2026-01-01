@@ -2,7 +2,7 @@
 
 ## Phase 1: Infrastructure & Basic Skeleton
 
-- [ ] Task: Create `docker-compose.yml` for QuestDB 7.4+
+- [x] Task: Create `docker-compose.yml` for QuestDB 7.4+ [commit: 6781e91]
 - [ ] Task: Initialize Python environment and `pyproject.toml` (or `requirements.txt`)
 - [ ] Task: Write Tests for configuration and logging initialization
 - [ ] Task: Implement configuration and logging modules with `uvloop` entry point
