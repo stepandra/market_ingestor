@@ -19,9 +19,9 @@
 - [x] Task: Implement `LocalOrderBook` class [commit: 9ed2456]
 - [x] Task: Conductor - User Manual Verification 'Local Order Book State Management' (Protocol in workflow.md) [commit: 1695390]
 
-## Phase 4: WebSocket Connector & Integration
+## Phase 4: WebSocket Connector & Integration [checkpoint: a7e5257]
 
 - [x] Task: Write Tests for WebSocket subscription and message parsing [commit: 5e802db]
 - [x] Task: Implement `PolymarketConnector` (integrating Adapter, Discovery, and LocalBook) [commit: 5e802db]
 - [x] Task: Create Integration Test for live Polymarket connection [commit: 622e43a]
-- [ ] Task: Conductor - User Manual Verification 'WebSocket Connector & Integration' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'WebSocket Connector & Integration' (Protocol in workflow.md) [commit: a7e5257]
