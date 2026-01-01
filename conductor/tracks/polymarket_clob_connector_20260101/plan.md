@@ -7,11 +7,11 @@
 - [x] Task: Implement `PolymarketClientAdapter` with `asyncio` wrappers [commit: 7cbe411]
 - [x] Task: Conductor - User Manual Verification 'Library Adapter & Async Wrapper' (Protocol in workflow.md) [commit: 9f5a895]
 
-## Phase 2: Market Discovery
+## Phase 2: Market Discovery [checkpoint: b5799b8]
 
 - [x] Task: Write Tests for Dynamic Market Discovery logic [commit: ae1c397]
 - [x] Task: Implement Market Discovery module (fetching active markets via Gamma/CLOB APIs) [commit: ae1c397]
-- [ ] Task: Conductor - User Manual Verification 'Market Discovery' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Market Discovery' (Protocol in workflow.md) [commit: b5799b8]
 
 ## Phase 3: Local Order Book State Management
 
