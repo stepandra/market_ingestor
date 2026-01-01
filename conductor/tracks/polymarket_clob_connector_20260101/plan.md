@@ -1,0 +1,27 @@
+# Plan: polymarket_clob_connector_20260101
+
+## Phase 1: Library Adapter & Async Wrapper
+
+- [x] Task: Install `py-clob-client` and any necessary dependencies [commit: b56a313]
+- [ ] Task: Write Tests for `PolymarketClientAdapter` (Mocking `py-clob-client`)
+- [ ] Task: Implement `PolymarketClientAdapter` with `asyncio` wrappers
+- [ ] Task: Conductor - User Manual Verification 'Library Adapter & Async Wrapper' (Protocol in workflow.md)
+
+## Phase 2: Market Discovery
+
+- [ ] Task: Write Tests for Dynamic Market Discovery logic
+- [ ] Task: Implement Market Discovery module (fetching active markets via Gamma/CLOB APIs)
+- [ ] Task: Conductor - User Manual Verification 'Market Discovery' (Protocol in workflow.md)
+
+## Phase 3: Local Order Book State Management
+
+- [ ] Task: Write Tests for `LocalOrderBook` (Snapshot application and Delta updates)
+- [ ] Task: Implement `LocalOrderBook` class
+- [ ] Task: Conductor - User Manual Verification 'Local Order Book State Management' (Protocol in workflow.md)
+
+## Phase 4: WebSocket Connector & Integration
+
+- [ ] Task: Write Tests for WebSocket subscription and message parsing
+- [ ] Task: Implement `PolymarketConnector` (integrating Adapter, Discovery, and LocalBook)
+- [ ] Task: Create Integration Test for live Polymarket connection
+- [ ] Task: Conductor - User Manual Verification 'WebSocket Connector & Integration' (Protocol in workflow.md)
