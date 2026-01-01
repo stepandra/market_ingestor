@@ -1,11 +1,11 @@
 # Plan: polymarket_clob_connector_20260101
 
-## Phase 1: Library Adapter & Async Wrapper
+## Phase 1: Library Adapter & Async Wrapper [checkpoint: 9f5a895]
 
 - [x] Task: Install `py-clob-client` and any necessary dependencies [commit: b56a313]
 - [x] Task: Write Tests for `PolymarketClientAdapter` (Mocking `py-clob-client`) [commit: 7cbe411]
 - [x] Task: Implement `PolymarketClientAdapter` with `asyncio` wrappers [commit: 7cbe411]
-- [ ] Task: Conductor - User Manual Verification 'Library Adapter & Async Wrapper' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Library Adapter & Async Wrapper' (Protocol in workflow.md) [commit: 9f5a895]
 
 ## Phase 2: Market Discovery
 
