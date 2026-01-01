@@ -10,8 +10,8 @@
 
 ## Phase 2: QuestDB Writer Core
 
-- [ ] Task: Write Tests for 2D array serialization for Influx Line Protocol (ILP)
-- [ ] Task: Implement 2D array serialization logic
+- [x] Task: Write Tests for 2D array serialization for Influx Line Protocol (ILP) [commit: fe8dcc9]
+- [x] Task: Implement 2D array serialization logic [commit: fe8dcc9]
 - [ ] Task: Write Tests for ILP TCP Sender (Mocking QuestDB)
 - [ ] Task: Implement high-performance ILP TCP Sender
 - [ ] Task: Write Tests for `market_books` and `market_trades` record generation
