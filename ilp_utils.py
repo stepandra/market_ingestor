@@ -1,11 +1,10 @@
-import orjson
+import numpy as np
 
-def format_ilp_2d_array(data: list[list[float]]) -> str:
+
+def format_ilp_2d_array(data: list[list[float]]) -> np.ndarray:
     """
-    Serializes a 2D list of floats into a string format suitable for ILP injection
-    (assuming string column type for arrays or specific parsing on DB side).
-    Using orjson for performance.
+    Normalizes a 2D list of floats into a NumPy array for QuestDB ILP arrays.
     """
-    # orjson.dumps returns bytes, we need string.
-    # We strip spaces to be compact.
-    return orjson.dumps(data).decode('utf-8')
+    if not data:
+        return np.empty((0, 0), dtype=float)
+    return np.asarray(data, dtype=float)

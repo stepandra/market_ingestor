@@ -1,66 +1,91 @@
-import pytest
 import asyncio
-# from questdb_writer import QuestDBWriter
+
+import numpy as np
+import pytest
+
+
+class FakeSender:
+    def __init__(self, protocol, host, port, protocol_version=None, **kwargs):
+        self.protocol = protocol
+        self.host = host
+        self.port = port
+        self.protocol_version = protocol_version
+        self.established = False
+        self.rows = []
+        self.flush_count = 0
+        self.closed = False
+
+    def establish(self):
+        self.established = True
+
+    def row(self, table_name, *, symbols=None, columns=None, at=None):
+        self.rows.append((table_name, symbols, columns, at))
+        return self
+
+    def flush(self):
+        self.flush_count += 1
+
+    def close(self):
+        self.closed = True
+
 
 @pytest.mark.asyncio
-async def test_writer_connects_and_sends():
+async def test_writer_connects_and_sends(monkeypatch):
     from questdb_writer import QuestDBWriter
-    
-    received_data = []
+    import questdb_writer as writer_module
 
-    async def handle_echo(reader, writer):
-        while True:
-            data = await reader.read(1024)
-            if not data:
-                break
-            received_data.append(data.decode())
-            writer.close()
-            await writer.wait_closed()
+    monkeypatch.setattr(writer_module, "Sender", FakeSender)
 
-    server = await asyncio.start_server(handle_echo, '127.0.0.1', 0)
-    addr = server.sockets[0].getsockname()
-    port = addr[1]
+    writer = QuestDBWriter(host="127.0.0.1", port=9009)
+    await writer.connect()
 
-    async with server:
-        asyncio.create_task(server.serve_forever())
-        
-        writer = QuestDBWriter(host='127.0.0.1', port=port)
-        await writer.connect()
-        
-        # Test basic ILP line
-        await writer.send_line("test_table", {"symbol": "BTC"}, {"price": 100.0}, timestamp=1234567890000)
-        
-        # Give server time to read
-        await asyncio.sleep(0.1)
-        
-        await writer.close()
+    await writer.send_line(
+        "test_table",
+        {"symbol": "BTC"},
+        {"price": 100.0},
+        timestamp=1234567890000,
+    )
+    await writer.close()
 
-    assert len(received_data) > 0
-    # Expected ILP format: measurement,tags fields timestamp
-    # e.g. test_table,symbol=BTC price=100.0 1234567890000\n
-    assert "test_table,symbol=BTC price=100.0 1234567890000\n" in received_data[0]
+    assert writer._sender.established is True
+    assert writer._sender.flush_count == 2
+    assert writer._sender.rows[0][0] == "test_table"
+    assert writer._sender.rows[0][1]["symbol"] == "BTC"
+    assert writer._sender.rows[0][2]["price"] == 100.0
+
+    assert writer._sender.rows[0][2]["price"] == 100.0
 
 @pytest.mark.asyncio
-async def test_writer_auto_connect():
+async def test_writer_auto_connect(monkeypatch):
+    import questdb_writer as writer_module
     from questdb_writer import QuestDBWriter
-    # Test that send connects if not connected
-    
-    received_data = []
-    async def handle_echo(reader, writer):
-        data = await reader.read(1024)
-        received_data.append(data.decode())
-        writer.close()
 
-    server = await asyncio.start_server(handle_echo, '127.0.0.1', 0)
-    port = server.sockets[0].getsockname()[1]
+    monkeypatch.setattr(writer_module, "Sender", FakeSender)
 
-    async with server:
-        asyncio.create_task(server.serve_forever())
-        
-        writer = QuestDBWriter(host='127.0.0.1', port=port)
-        # Skip explicit connect
-        await writer.send_line("auto_connect", {}, {"val": 1})
-        await asyncio.sleep(0.1)
-        await writer.close()
+    writer = QuestDBWriter(host="127.0.0.1", port=9009)
+    await writer.send_line("auto_connect", {}, {"val": 1})
+    await writer.close()
 
-    assert "auto_connect val=1" in received_data[0]
+    assert writer._sender.established is True
+    assert writer._sender.rows[0][0] == "auto_connect"
+    assert writer._sender.rows[0][2]["val"] == 1
+
+
+@pytest.mark.asyncio
+async def test_writer_converts_arrays(monkeypatch):
+    import questdb_writer as writer_module
+    from questdb_writer import QuestDBWriter
+
+    monkeypatch.setattr(writer_module, "Sender", FakeSender)
+
+    writer = QuestDBWriter(host="127.0.0.1", port=9009)
+    await writer.send_line(
+        "array_table",
+        {},
+        {"bids": [[1.0, 2.0], [3.0, 4.0]]},
+    )
+    await writer.close()
+
+    columns = writer._sender.rows[0][2]
+    assert isinstance(columns["bids"], np.ndarray)
+    assert columns["bids"].shape == (2, 2)
