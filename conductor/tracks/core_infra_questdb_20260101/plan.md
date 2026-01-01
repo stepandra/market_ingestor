@@ -12,8 +12,8 @@
 
 - [x] Task: Write Tests for 2D array serialization for Influx Line Protocol (ILP) [commit: fe8dcc9]
 - [x] Task: Implement 2D array serialization logic [commit: fe8dcc9]
-- [ ] Task: Write Tests for ILP TCP Sender (Mocking QuestDB)
-- [ ] Task: Implement high-performance ILP TCP Sender
+- [x] Task: Write Tests for ILP TCP Sender (Mocking QuestDB) [commit: b4909e6]
+- [x] Task: Implement high-performance ILP TCP Sender [commit: b4909e6]
 - [ ] Task: Write Tests for `market_books` and `market_trades` record generation
 - [ ] Task: Implement Record Generator modules
 - [ ] Task: Conductor - User Manual Verification 'QuestDB Writer Core' (Protocol in workflow.md)
