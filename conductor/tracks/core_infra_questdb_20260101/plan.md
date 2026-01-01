@@ -14,8 +14,8 @@
 - [x] Task: Implement 2D array serialization logic [commit: fe8dcc9]
 - [x] Task: Write Tests for ILP TCP Sender (Mocking QuestDB) [commit: b4909e6]
 - [x] Task: Implement high-performance ILP TCP Sender [commit: b4909e6]
-- [ ] Task: Write Tests for `market_books` and `market_trades` record generation
-- [ ] Task: Implement Record Generator modules
+- [x] Task: Write Tests for `market_books` and `market_trades` record generation [commit: 158262f]
+- [x] Task: Implement Record Generator modules [commit: 158262f]
 - [ ] Task: Conductor - User Manual Verification 'QuestDB Writer Core' (Protocol in workflow.md)
 
 ## Phase 3: Integration & Final Verification
