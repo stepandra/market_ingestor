@@ -1,0 +1,25 @@
+# Plan: core_infra_questdb_20260101
+
+## Phase 1: Infrastructure & Basic Skeleton
+
+- [ ] Task: Create `docker-compose.yml` for QuestDB 7.4+
+- [ ] Task: Initialize Python environment and `pyproject.toml` (or `requirements.txt`)
+- [ ] Task: Write Tests for configuration and logging initialization
+- [ ] Task: Implement configuration and logging modules with `uvloop` entry point
+- [ ] Task: Conductor - User Manual Verification 'Infrastructure & Basic Skeleton' (Protocol in workflow.md)
+
+## Phase 2: QuestDB Writer Core
+
+- [ ] Task: Write Tests for 2D array serialization for Influx Line Protocol (ILP)
+- [ ] Task: Implement 2D array serialization logic
+- [ ] Task: Write Tests for ILP TCP Sender (Mocking QuestDB)
+- [ ] Task: Implement high-performance ILP TCP Sender
+- [ ] Task: Write Tests for `market_books` and `market_trades` record generation
+- [ ] Task: Implement Record Generator modules
+- [ ] Task: Conductor - User Manual Verification 'QuestDB Writer Core' (Protocol in workflow.md)
+
+## Phase 3: Integration & Final Verification
+
+- [ ] Task: Write Integration Tests for end-to-end data flow (Application to QuestDB)
+- [ ] Task: Implement integration test suite and verify table creation in QuestDB
+- [ ] Task: Conductor - User Manual Verification 'Integration & Final Verification' (Protocol in workflow.md)
