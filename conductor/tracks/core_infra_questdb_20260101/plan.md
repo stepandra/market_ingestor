@@ -8,7 +8,7 @@
 - [x] Task: Implement configuration and logging modules with `uvloop` entry point [commit: 0760166]
 - [x] Task: Conductor - User Manual Verification 'Infrastructure & Basic Skeleton' (Protocol in workflow.md) [commit: 07a4729]
 
-## Phase 2: QuestDB Writer Core
+## Phase 2: QuestDB Writer Core [checkpoint: 8ec4828]
 
 - [x] Task: Write Tests for 2D array serialization for Influx Line Protocol (ILP) [commit: fe8dcc9]
 - [x] Task: Implement 2D array serialization logic [commit: fe8dcc9]
@@ -16,7 +16,7 @@
 - [x] Task: Implement high-performance ILP TCP Sender [commit: b4909e6]
 - [x] Task: Write Tests for `market_books` and `market_trades` record generation [commit: 158262f]
 - [x] Task: Implement Record Generator modules [commit: 158262f]
-- [ ] Task: Conductor - User Manual Verification 'QuestDB Writer Core' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'QuestDB Writer Core' (Protocol in workflow.md) [commit: 8ec4828]
 
 ## Phase 3: Integration & Final Verification
 
